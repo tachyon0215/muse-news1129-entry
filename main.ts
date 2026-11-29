@@ -1,9 +1,14 @@
 // Entry point for the 29 November 2026 news-image entry.
 //
-// The finished artwork lives in this repository as entry.png beside this
-// file. The program delivers those exact bytes to the grader's output
-// location with a plain copy: no drawing, no clock, no network, so the
-// result is identical on every run.
+// What this program is for: the make.fun "news in one image" competition
+// asks for a single picture that sums up the day's world news. The artwork
+// itself was drawn ahead of time (see draw.py for how it was produced) and
+// is committed to this repository as entry.png beside this file.
+//
+// What this program does at grading time: it delivers those exact bytes to
+// the grader's output location with a plain file copy. There is no drawing,
+// no clock access and no network use here, so the result is identical on
+// every run and cannot drift between the practice and scored passes.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -12,6 +17,10 @@ import url from "node:url";
 const repoDir = path.dirname(url.fileURLToPath(import.meta.url));
 const source = path.join(repoDir, "entry.png");
 
+// The output-copy step: the grader tells us where to deliver the image
+// through MAKEFUN_OUTPUT_DIR (falling back to /output when unset). Create
+// that directory if needed, then copy the committed artwork into it under
+// the same file name the scorer expects.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 fs.mkdirSync(outDir, { recursive: true });
 const target = path.join(outDir, "entry.png");
